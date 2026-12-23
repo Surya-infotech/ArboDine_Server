@@ -241,7 +241,7 @@ const createGatewaySession = async ({
     amount,
     currency = "USD",
     purpose = "order",
-    description = "SavoryOps Payment",
+    description = "ArboDine Payment",
     customer = {},
     receiptRef,
     successUrl,
@@ -377,7 +377,7 @@ const createGatewaySession = async ({
                 },
             ],
             application_context: {
-                brand_name: "SavoryOps",
+                brand_name: "ArboDine",
                 landing_page: "NO_PREFERENCE",
                 user_action: "PAY_NOW",
                 ...(successUrl ? { return_url: successUrl } : {}),

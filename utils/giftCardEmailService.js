@@ -57,7 +57,7 @@ const resolveGiftCardBusinessMeta = async ({
     }
 
     return {
-        businessName: resolvedName || "SavoryOps Partner",
+        businessName: resolvedName || "ArboDine Partner",
         subdomain: resolvedSubdomain,
         currencySymbol,
         decimal,
@@ -121,7 +121,7 @@ const buildGiftCardEmailLinks = async ({ subdomain = "", qrToken = "", owner = n
  */
 function buildGiftCardVoucherEmailHtml({
     customerName = "Valued Guest",
-    businessName = "SavoryOps Partner",
+    businessName = "ArboDine Partner",
     amountLabel = "$0.00",
     formattedCode = "",
     expiresAtLabel = "",
@@ -129,7 +129,7 @@ function buildGiftCardVoucherEmailHtml({
     isProduction = false,
 } = {}) {
     const safeCustomer = escapeHtml(customerName || "Valued Guest");
-    const safeBiz = escapeHtml(businessName || "SavoryOps Partner");
+    const safeBiz = escapeHtml(businessName || "ArboDine Partner");
     const safeAmount = escapeHtml(amountLabel || "$0.00");
     const safeCode = escapeHtml(formattedCode || "");
     const safeExpiry = escapeHtml(expiresAtLabel || "");

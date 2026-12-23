@@ -36,7 +36,7 @@ function generateSubscriptionEmailHtml(details) {
     workspaceUrl = "",
     workspaceDisplay = "",
     supportEmail = "",
-    softwareName = "SavoryOps",
+    softwareName = "ArboDine",
     isProd = true,
   } = details;
 
@@ -254,7 +254,7 @@ async function sendSubscriptionConfirmationEmail(params) {
   const workspaceDisplay = subdomain && domainName ? `${subdomain}.${domainName}` : (domainName || subdomain || "");
   const workspaceUrl = params.workspaceUrl || (workspaceDisplay ? `https://${workspaceDisplay}` : "");
 
-  const subject = `Your SavoryOps Subscription Confirmation - ${planName}`;
+  const subject = `Your ArboDine Subscription Confirmation - ${planName}`;
   const html = generateSubscriptionEmailHtml({
     ownerName,
     customerEmail: ownerEmail,
@@ -271,13 +271,13 @@ async function sendSubscriptionConfirmationEmail(params) {
     workspaceUrl,
     dashboardUrl: workspaceUrl,
     supportEmail: senderEmail || "",
-    softwareName: "SavoryOps",
+    softwareName: "ArboDine",
     isProd,
   });
 
   const plainText = `Hello ${ownerName},
 
-Thank you for subscribing to SavoryOps!
+Thank you for subscribing to ArboDine!
 
 Subscription Details:
 - Plan Name: ${planName}
@@ -300,13 +300,13 @@ Subscription Notes:
 2. Feature limits and staff permissions are unlocked immediately.
 3. Keep your account login credentials secure.
 
-${senderEmail ? `Questions or billing inquiries? Contact support at: ${senderEmail}\n\n` : ""}Automated billing confirmation sent by SavoryOps.
-(c) ${new Date().getFullYear()} SavoryOps. All rights reserved.
+${senderEmail ? `Questions or billing inquiries? Contact support at: ${senderEmail}\n\n` : ""}Automated billing confirmation sent by ArboDine.
+(c) ${new Date().getFullYear()} ArboDine. All rights reserved.
 `;
 
   // Payload containing keys matching user's Lambda handler and rich structured data
   const payload = {
-    softwareName: "SavoryOps",
+    softwareName: "ArboDine",
     customerEmail: ownerEmail,
     customerName: ownerName,
     planName: planName,
