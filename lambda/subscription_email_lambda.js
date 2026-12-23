@@ -102,7 +102,7 @@ export const handler = async (event) => {
   <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; padding: 24px 12px; color: #1e293b; margin: 0;">
     <div style="max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);">
       <!-- Top Brand Accent Bar -->
-      <div style="height: 5px; background: linear-gradient(90deg, #2563eb, #3b82f6, #06b6d4);"></div>
+      <div style="height: 5px; background: linear-gradient(90deg, #102A43, #1D4268, #C6A15B);"></div>
 
       <div style="padding: 28px 28px 24px;">
         ${!isProd ? '<div style="background:#edf2f7;border:1px dashed #718096;color:#4a5568;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:bold;margin-bottom:18px;text-align:center;letter-spacing:0.5px;">SES SANDBOX TEST MODE</div>' : ''}
@@ -111,7 +111,7 @@ export const handler = async (event) => {
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 22px;">
           <tr>
             <td style="vertical-align: middle;">
-              <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #1e40af; letter-spacing: -0.3px;">
+              <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #102A43; letter-spacing: -0.3px;">
                 ${softwareName}
               </h1>
               <p style="margin: 2px 0 0; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.8px;">
@@ -119,7 +119,7 @@ export const handler = async (event) => {
               </p>
             </td>
             <td style="text-align: right; vertical-align: middle;">
-              <span style="display: inline-block; background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 20px;">
+              <span style="display: inline-block; background-color: #F7F5EF; color: #047857; border: 1px solid #a7f3d0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 20px;">
                 ✨ Subscription Active
               </span>
             </td>
@@ -138,18 +138,18 @@ export const handler = async (event) => {
         </p>
 
         <!-- Plan Summary Highlight Card -->
-        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%); border: 1px solid #bbf7d0; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 22px;">
-          <p style="margin: 0 0 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #15803d;">
+        <div style="background: linear-gradient(135deg, #F7F5EF 0%, #f8fafc 100%); border: 1px solid #DFC48C; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 22px;">
+          <p style="margin: 0 0 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #0B1E30;">
             Active Plan
           </p>
           <h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #0f172a;">
             ${planName}
           </h3>
-          <p style="margin: 0 0 6px; font-size: 28px; font-weight: 800; color: #1e40af;">
+          <p style="margin: 0 0 6px; font-size: 28px; font-weight: 800; color: #102A43;">
             ${amount}
           </p>
           <p style="margin: 0; font-size: 13px; color: #64748b;">
-            Billing Cycle: <b>${billingCycle}</b> &nbsp;|&nbsp; Status: <span style="display: inline-block; background-color: #dcfce7; color: #15803d; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 10px;">Active</span>
+            Billing Cycle: <b>${billingCycle}</b> &nbsp;|&nbsp; Status: <span style="display: inline-block; background-color: #dcfce7; color: #0B1E30; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 10px;">Active</span>
           </p>
         </div>
 
@@ -166,7 +166,7 @@ export const handler = async (event) => {
             <tr style="border-bottom: 1px solid #edf2f7;">
               <td style="padding: 9px 0; color: #64748b; font-size: 13px;">Dedicated Workspace:</td>
               <td style="padding: 9px 0; text-align: right; font-weight: 600; font-size: 13px;">
-                <a href="${workspaceUrl}" style="color: #2563eb; text-decoration: none;" target="_blank">${workspaceDisplay}</a>
+                <a href="${workspaceUrl}" style="color: #102A43; text-decoration: none;" target="_blank">${workspaceDisplay}</a>
               </td>
             </tr>
             <tr style="border-bottom: 1px solid #edf2f7;">
@@ -175,7 +175,7 @@ export const handler = async (event) => {
             </tr>
             <tr style="border-bottom: 1px solid #edf2f7;">
               <td style="padding: 9px 0; color: #64748b; font-size: 13px;">Amount Paid:</td>
-              <td style="padding: 9px 0; text-align: right; font-weight: 700; color: #1e40af; font-size: 13px;">${amount}</td>
+              <td style="padding: 9px 0; text-align: right; font-weight: 700; color: #102A43; font-size: 13px;">${amount}</td>
             </tr>
             <tr style="border-bottom: 1px solid #edf2f7;">
               <td style="padding: 9px 0; color: #64748b; font-size: 13px;">Billing Cycle:</td>
@@ -187,7 +187,7 @@ export const handler = async (event) => {
             </tr>
             <tr style="border-bottom: 1px solid #edf2f7;">
               <td style="padding: 9px 0; color: #64748b; font-size: 13px;">Valid Until:</td>
-              <td style="padding: 9px 0; text-align: right; font-weight: 600; color: #15803d; font-size: 13px;">${expiryDate}</td>
+              <td style="padding: 9px 0; text-align: right; font-weight: 600; color: #0B1E30; font-size: 13px;">${expiryDate}</td>
             </tr>
             <tr style="border-bottom: 1px solid #edf2f7;">
               <td style="padding: 9px 0; color: #64748b; font-size: 13px;">Payment Method:</td>
@@ -209,14 +209,14 @@ export const handler = async (event) => {
         </div>
 
         <!-- Action Box: Launch Workspace -->
-        <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 6px; padding: 16px 18px; margin-bottom: 22px;">
-          <p style="margin: 0 0 8px; font-size: 13px; color: #166534; line-height: 1.5;">
+        <div style="background-color: #F7F5EF; border: 1px solid #DFC48C; border-left: 4px solid #102A43; border-radius: 6px; padding: 16px 18px; margin-bottom: 22px;">
+          <p style="margin: 0 0 8px; font-size: 13px; color: #102A43; line-height: 1.5;">
             <strong>Ready to use your new features?</strong> Your plan privileges and restaurant limits have been automatically unlocked.
           </p>
-          <p style="margin: 0 0 12px; font-size: 13px; color: #166534; line-height: 1.5;">
-            <strong>Dedicated Workspace:</strong> <a href="${workspaceUrl}" style="color: #15803d; font-weight: 700; text-decoration: underline;" target="_blank">${workspaceDisplay}</a>
+          <p style="margin: 0 0 12px; font-size: 13px; color: #102A43; line-height: 1.5;">
+            <strong>Dedicated Workspace:</strong> <a href="${workspaceUrl}" style="color: #0B1E30; font-weight: 700; text-decoration: underline;" target="_blank">${workspaceDisplay}</a>
           </p>
-          <a href="${workspaceUrl}" style="background-color: #16a34a; color: #ffffff; text-decoration: none; padding: 10px 22px; border-radius: 5px; font-weight: 600; font-size: 13px; display: inline-block;" target="_blank">
+          <a href="${workspaceUrl}" style="background-color: #102A43; color: #ffffff; text-decoration: none; padding: 10px 22px; border-radius: 5px; font-weight: 600; font-size: 13px; display: inline-block;" target="_blank">
             Open Restaurant Dashboard &rarr;
           </a>
         </div>
@@ -236,7 +236,7 @@ export const handler = async (event) => {
         <!-- Footer -->
         <div style="border-top: 1px solid #e2e8f0; padding-top: 18px; font-size: 12px; color: #94a3b8; line-height: 1.6;">
           <p style="margin: 0 0 6px;">
-            Questions about your subscription or billing? Contact our team at <a href="mailto:${senderEmail}" style="color: #2563eb; text-decoration: none;">${senderEmail}</a>.
+            Questions about your subscription or billing? Contact our team at <a href="mailto:${senderEmail}" style="color: #102A43; text-decoration: none;">${senderEmail}</a>.
           </p>
           <p style="margin: 0;">
             Automated billing confirmation generated by <b>${softwareName}</b> Billing System.<br />

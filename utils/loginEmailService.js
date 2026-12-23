@@ -180,23 +180,23 @@ function generateAdminLoginEmailHtml(details) {
   <body style="font-family: Arial, sans-serif; background-color: #f7fafc; padding: 20px; color: #2d3748; margin: 0;">
     <div style="max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
       ${!isProd ? '<div style="background:#edf2f7;border:1px dashed #718096;color:#4a5568;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:bold;margin-bottom:14px;text-align:center;">SES SANDBOX TEST MODE</div>' : ''}
-      <h2 style="color: #2b6cb0; margin-top: 0; margin-bottom: 8px;">ArboDine - Super Admin Login Alert 🛡️</h2>
+      <h2 style="color: #102A43; margin-top: 0; margin-bottom: 8px;">ArboDine - Super Admin Login Alert 🛡️</h2>
       <p style="font-size: 15px; line-height: 1.5; margin: 12px 0;">Hi <b>${adminName}</b>,</p>
       <p style="font-size: 14px; line-height: 1.6; color: #4a5568; margin: 0 0 16px;">
         Your <b>ArboDine Super Admin</b> account was recently logged into. Because this account holds elevated administrative privileges across the platform, we notify you for every sign-in.
       </p>
 
       <div style="background: #ebf8ff; border-left: 4px solid #3182ce; padding: 12px 14px; border-radius: 4px; margin: 16px 0;">
-        <p style="margin: 0; font-size: 13px; color: #2b6cb0; line-height: 1.5;">
+        <p style="margin: 0; font-size: 13px; color: #102A43; line-height: 1.5;">
           <strong>Security Check:</strong> Review the session details below to confirm this activity was authorized by you.
         </p>
       </div>
 
-      <h3 style="color: #2b6cb0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 8px; border-bottom: 2px solid #edf2f7; padding-bottom: 6px;">Login Session Details</h3>
+      <h3 style="color: #102A43; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 8px; border-bottom: 2px solid #edf2f7; padding-bottom: 6px;">Login Session Details</h3>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
         <tr style="border-bottom: 1px solid #edf2f7;">
           <td style="padding: 9px 0; color: #718096; font-size: 13px;">Role:</td>
-          <td style="padding: 9px 0; text-align: right; font-weight: bold; color: #2b6cb0; font-size: 13px;">Super Admin</td>
+          <td style="padding: 9px 0; text-align: right; font-weight: bold; color: #102A43; font-size: 13px;">Super Admin</td>
         </tr>
         <tr style="border-bottom: 1px solid #edf2f7;">
           <td style="padding: 9px 0; color: #718096; font-size: 13px;">Admin Account:</td>

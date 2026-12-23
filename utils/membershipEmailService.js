@@ -10,14 +10,14 @@ const EVENT_COPY = {
     },
     scheduled: {
         badge: "Membership Scheduled",
-        accent: "#2563eb",
+        accent: "#102A43",
         heading: "Your Next Membership Pass is Scheduled",
         intro: (planName, bizName) =>
             `Your ${planName} pass at ${bizName} is confirmed and will activate automatically when your current pass ends.`,
     },
     renewed: {
         badge: "Membership Renewed",
-        accent: "#059669",
+        accent: "#1D4268",
         heading: "Membership Renewal Confirmed",
         intro: (planName, bizName) =>
             `Thank you for renewing ${planName} at ${bizName}. Your membership validity has been extended.`,

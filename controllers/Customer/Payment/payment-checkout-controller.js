@@ -1252,7 +1252,7 @@ const render_razorpay_hosted_checkout = async (req, res) => {
 <style>
 body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8fafc;color:#0f172a;padding:20px}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.08)}
-.btn{margin-top:16px;background:#16a34a;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.btn{margin-top:16px;background:#102A43;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
 .err{color:#dc2626;margin-top:12px;font-size:14px}
 .ok{color:#15803d;margin-top:12px;font-size:15px;font-weight:600}
 </style>
@@ -1291,7 +1291,7 @@ function openCheckout() {
                         : `Order Payment (${transactionRef})`
         )},
     prefill: { name: ${JSON.stringify(safeName)}, contact: ${JSON.stringify(safePhone)} },
-    theme: { color: "#16a34a" },
+    theme: { color: "#102A43" },
     handler: function(response) {
       statusEl.className = '';
       statusEl.textContent = 'Verifying payment...';
@@ -1711,7 +1711,7 @@ const render_public_pay_link_page = async (req, res) => {
 <style>
 body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8fafc;color:#0f172a;padding:20px}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.08)}
-.btn{display:inline-block;margin-top:18px;background:#028802;color:#fff;text-decoration:none;border-radius:10px;padding:13px 22px;font-size:15px;font-weight:700;width:100%;box-sizing:border-box}
+.btn{display:inline-block;margin-top:18px;background:#102A43;color:#fff;text-decoration:none;border-radius:10px;padding:13px 22px;font-size:15px;font-weight:700;width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
