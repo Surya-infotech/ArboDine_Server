@@ -3,7 +3,7 @@
 const EVENT_COPY = {
     activated: {
         badge: "Membership Active",
-        accent: "#0d9488",
+        accent: "#102A43",
         heading: "Your Membership Pass is Ready!",
         intro: (planName, bizName) =>
             `Welcome to ${planName} at ${bizName}! Your digital pass is now active and your perks are ready to use.`,

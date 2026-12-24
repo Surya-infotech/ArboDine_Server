@@ -67,7 +67,7 @@ function generateSubscriptionEmailHtml(details) {
               </p>
             </td>
             <td style="text-align: right; vertical-align: middle;">
-              <span style="display: inline-block; background-color: #F7F5EF; color: #047857; border: 1px solid #a7f3d0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 20px;">
+              <span style="display: inline-block; background-color: #F7F5EF; color: #0B1E30; border: 1px solid #D8E2EC; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 20px;">
                 ✨ Subscription Active
               </span>
             </td>
@@ -97,7 +97,7 @@ function generateSubscriptionEmailHtml(details) {
             ${formattedTotalAmount}
           </p>
           <p style="margin: 0; font-size: 13px; color: #64748b;">
-            Billing Cycle: <b>${duration}</b> &nbsp;|&nbsp; Status: <span style="display: inline-block; background-color: #dcfce7; color: #0B1E30; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 10px;">Active</span>
+            Billing Cycle: <b>${duration}</b> &nbsp;|&nbsp; Status: <span style="display: inline-block; background-color: #EEF3F8; color: #0B1E30; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 10px;">Active</span>
           </p>
         </div>
 

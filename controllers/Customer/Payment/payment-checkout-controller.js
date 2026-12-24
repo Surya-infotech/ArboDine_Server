@@ -1229,7 +1229,7 @@ const render_razorpay_hosted_checkout = async (req, res) => {
             return res.status(404).send("Payment transaction not found.");
         }
         if (txn.status === "paid" && txn.targetEntityId) {
-            return res.status(200).send(`<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Complete</title></head><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f0fdf4;color:#065f46;text-align:center;padding:24px;"><div><h2>Payment Confirmed</h2><p>Order #${txn.targetEntityId} is confirmed.</p></div><script>if(window.ReactNativeWebView&&window.ReactNativeWebView.postMessage){window.ReactNativeWebView.postMessage(JSON.stringify({type:"payment_success",transactionRef:${JSON.stringify(transactionRef)}}));}</script></body></html>`);
+            return res.status(200).send(`<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Complete</title></head><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#F7F5EF;color:#0B1E30;text-align:center;padding:24px;"><div><h2>Payment Confirmed</h2><p>Order #${txn.targetEntityId} is confirmed.</p></div><script>if(window.ReactNativeWebView&&window.ReactNativeWebView.postMessage){window.ReactNativeWebView.postMessage(JSON.stringify({type:"payment_success",transactionRef:${JSON.stringify(transactionRef)}}));}</script></body></html>`);
         }
 
         const creds = resolveGatewayCredentials(ctx.gatewayDoc, "razorpay");
@@ -1254,7 +1254,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;mar
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.08)}
 .btn{margin-top:16px;background:#102A43;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
 .err{color:#dc2626;margin-top:12px;font-size:14px}
-.ok{color:#15803d;margin-top:12px;font-size:15px;font-weight:600}
+.ok{color:#0B1E30;margin-top:12px;font-size:15px;font-weight:600}
 </style>
 </head>
 <body>
@@ -1677,10 +1677,10 @@ const render_public_pay_link_page = async (req, res) => {
         if (txn.status === "paid") {
             return res.status(200).send(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Complete - ${safeBrand}</title></head>
-<body style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f0fdf4;color:#065f46;padding:24px;text-align:center;">
-  <div style="background:#fff;border-radius:18px;padding:32px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(6,95,70,.12)">
+<body style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#F7F5EF;color:#0B1E30;padding:24px;text-align:center;">
+  <div style="background:#fff;border-radius:18px;padding:32px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(16, 42, 67,.12)">
     <div style="font-size:42px;margin-bottom:8px;">✓</div>
-    <h2 style="margin:0 0 8px;color:#065f46;">Payment Confirmed</h2>
+    <h2 style="margin:0 0 8px;color:#0B1E30;">Payment Confirmed</h2>
     <p style="margin:0 0 8px;color:#334155;">${safeBrand}${subjectLine ? ` — ${subjectLine}` : ""}</p>
     <p style="margin:0;font-weight:700;font-size:18px;">${txn.currency} ${Number(txn.amount).toFixed(2)}</p>
     <p style="margin-top:14px;font-size:13px;color:#64748b;">Ref: ${transactionRef}</p>
@@ -1841,10 +1841,10 @@ const render_public_pay_link_callback = async (req, res) => {
 
         return res.status(200).send(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Successful</title></head>
-<body style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f0fdf4;color:#065f46;padding:24px;text-align:center;">
-  <div style="background:#fff;border-radius:18px;padding:32px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(6,95,70,.12)">
+<body style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#F7F5EF;color:#0B1E30;padding:24px;text-align:center;">
+  <div style="background:#fff;border-radius:18px;padding:32px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(16, 42, 67,.12)">
     <div style="font-size:44px;margin-bottom:8px;">✓</div>
-    <h2 style="margin:0 0 8px;color:#065f46;">Payment Successful</h2>
+    <h2 style="margin:0 0 8px;color:#0B1E30;">Payment Successful</h2>
     ${confirmationLine ? `<p style="margin:0 0 8px;color:#334155;">${confirmationLine}</p>` : ""}
     <p style="margin:0;font-weight:700;font-size:18px;">${matched.txn.currency} ${Number(matched.txn.amount).toFixed(2)}</p>
     <p style="margin-top:14px;font-size:13px;color:#64748b;">Ref: ${transactionRef}</p>

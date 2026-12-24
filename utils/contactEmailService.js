@@ -28,7 +28,7 @@ function buildContactEmailHtml(options = {}) {
 <body style="margin: 0; padding: 24px 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; color: #1e293b;">
   <div style="max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);">
     <!-- Top Green Accent Bar -->
-    <div style="height: 6px; background: linear-gradient(90deg, #102A43, #22c55e, #86efac);"></div>
+    <div style="height: 6px; background: linear-gradient(90deg, #102A43, #102A43, #C6A15B);"></div>
 
     <div style="padding: 32px 28px 24px;">
       ${!isProduction ? '<div style="background:#edf2f7;border:1px dashed #718096;color:#4a5568;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:bold;margin-bottom:20px;text-align:center;letter-spacing:0.5px;">SES SANDBOX TEST MODE</div>' : ''}
