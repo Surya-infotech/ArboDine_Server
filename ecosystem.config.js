@@ -1,6 +1,6 @@
 module.exports = {
   apps: [{
-    name: "savoryops-backend",
+    name: "arbodine-backend",
     script: "app.js",
     watch: false,
     ignore_watch: ["node_modules", "invoices"],
