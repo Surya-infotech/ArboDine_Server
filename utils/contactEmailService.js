@@ -110,7 +110,7 @@ async function dispatchSingleContactEmail(options = {}) {
         isProduction,
     });
 
-    const plainText = `Hello ${recipientName},\n\n${messageBody}\n\n---\nSavoryOps Team${supportAddress ? `\nContact: ${supportAddress}` : ""}`;
+    const plainText = `Hello ${recipientName},\n\n${messageBody}\n\n---\nArboDine Team${supportAddress ? `\nContact: ${supportAddress}` : ""}`;
 
     const payload = {
         softwareName: "ArboDine",
