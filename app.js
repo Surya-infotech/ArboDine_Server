@@ -5,7 +5,6 @@ const app = express();
 app.set("trust proxy", 1);
 const connectdb = require("./src/db");
 const cors = require("cors");
-const path = require('path');
 const cookieParserMiddleware = require("./middlewares/cookieParserMiddleware");
 const {
     isProductionEnv,
@@ -196,8 +195,6 @@ app.use(express.urlencoded({ limit: '2mb', extended: true }));
 app.use(mongoSanitizeMiddleware);
 app.use(strictAuthLimiter);
 app.use(globalApiLimiter);
-
-app.use('/public', express.static(path.join(__dirname, 'public')));
 
 app.get("/Status", (req, res) => {
     res.status(200).send("ArboDine backend is running!");

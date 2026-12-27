@@ -107,5 +107,4 @@ async function deleteWebsiteFrontendCname(hostLabel, options = {}) {
 module.exports = {
     createWebsiteFrontendCname,
     deleteWebsiteFrontendCname,
-    isWebsiteRoute53DnsEnabled,
 };
