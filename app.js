@@ -101,11 +101,10 @@ const prodAllowedOrigins = new Set([
 ]);
 
 const devAllowedOrigins = new Set([
-    "http://savoryops.local",
-    "http://sub1.savoryops.local",
-    "http://sub2.savoryops.local",
-    "http://restaurant.savoryops.website:3200",
-    "http://surya-dosa.savoryops.website:3200",
+    "http://arbodine.local",
+    "http://sub1.arbodine.local",
+    "http://sub2.arbodine.local",
+    "http://restaurant.arbodine.website:3200",
     "http://restaurant.192.168.31.86.nip.io:3200",
     "http://localhost:3200",
     "http://localhost:3100",
@@ -125,7 +124,7 @@ const prodAllowedDomains = [
     ...parseCsvEnv(process.env.WEBSITE_FRONTEND_CLOUDFRONT_URL),
 ];
 
-const devAllowedDomains = ["savoryops.local"];
+const devAllowedDomains = ["arbodine.local"];
 
 const isAllowedDomain = (originUrl, domains) => {
     try {
