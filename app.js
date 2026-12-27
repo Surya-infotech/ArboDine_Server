@@ -105,13 +105,8 @@ const devAllowedOrigins = new Set([
     "http://sub1.arbodine.local",
     "http://sub2.arbodine.local",
     "http://restaurant.arbodine.website:3200",
-    "http://restaurant.192.168.31.86.nip.io:3200",
-    "http://localhost:3200",
-    "http://localhost:3100",
-    "http://localhost:8081",
     "http://localhost:8082",
-    "http://localhost:8083",
-    "http://localhost:5173"
+    "http://localhost:8083"
 ]);
 
 const prodAllowedDomains = [
