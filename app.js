@@ -91,7 +91,7 @@ const parseCsvEnv = (value) =>
 const prodAllowedOrigins = new Set([
     "https://arbodine.com",
     "https://www.arbodine.com",
-    "https://adminpanel.arbodine.com",
+    "https://arbo-9f4k2x.arbodine.com",
     ...parseCsvEnv(process.env.ALLOWED_ORIGINS),
     ...(process.env.DOMAIN_NAME ? [`https://${process.env.DOMAIN_NAME}`] : []),
     ...(process.env.WEBSITE_DOMAIN_NAME ? [`https://${process.env.WEBSITE_DOMAIN_NAME}`] : []),
