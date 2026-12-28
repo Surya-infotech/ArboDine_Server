@@ -4,17 +4,7 @@ const ReviewSchema = require("../../../models/Customer/Order/review-model");
 const DateTime = require("../../../models/Customer/Setting/datetime-model");
 const { deleteImageFromS3 } = require("../../../utils/s3Config-admin");
 const { resolveCustomerConnection } = require("../../../utils/dbConnectionResolvers");
-const { SNSClient, PublishCommand } = require("@aws-sdk/client-sns");
-
-const AWS_REGION = process.env.AWS_REGION;
-
-const snsClient = new SNSClient({
-    region: AWS_REGION,
-    credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-    }
-});
+const { sendOtpSms } = require("../../../utils/smsOtpHelper");
 
 const customerDeleteAccountOtpStore = new Map();
 const OTP_EXPIRY_TIME = 5 * 60 * 1000;
@@ -80,28 +70,20 @@ const sendDeleteAccountOtp = async (req, res) => {
         });
 
         const message = `ArboDine: ${otp} is your verification code to delete your account. Valid for 5 minutes. Do not share this OTP with anyone.`;
-        const params = {
-            PhoneNumber: formattedPhone,
-            Message: message,
-            MessageAttributes: {
-                "AWS.SNS.SMS.SMSType": {
-                    DataType: "String",
-                    StringValue: "Transactional"
-                }
-            }
-        };
-
-        try {
-            const command = new PublishCommand(params);
-            await snsClient.send(command);
-        } catch (snsError) {
-            console.error("⚠️ AWS SNS SMS dispatch error (OTP is still valid):", snsError.message);
+        const smsResult = await sendOtpSms({
+            phoneNumber: formattedPhone,
+            message,
+            otpStore: customerDeleteAccountOtpStore,
+            otpKey: normalizedKey,
+            logContext: "customer delete-account OTP",
+        });
+        if (!smsResult.ok) {
+            return res.status(smsResult.status).json(smsResult.body);
         }
 
         return res.status(200).json({
             message: "Verification code sent to your registered phone number.",
             maskedPhone: maskPhoneNumber(phone),
-            otp,
             expiresIn: "5 minutes"
         });
     } catch (error) {

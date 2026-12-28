@@ -2,18 +2,8 @@ const EmployeeModel = require("../../../models/UserType/employee-model");
 const DateTime = require("../../../models/Employee/Setting/datetime-model");
 const JobHistory = require("../../../models/Employee/Profile/jobhistory-model");
 const { deleteImageFromS3 } = require("../../../utils/s3Config-admin");
-const { SNSClient, PublishCommand } = require("@aws-sdk/client-sns");
 const { resolveEmployeeConnection } = require("../../../utils/dbConnectionResolvers");
-
-const AWS_REGION = process.env.AWS_REGION;
-
-const snsClient = new SNSClient({
-    region: AWS_REGION,
-    credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-    }
-});
+const { sendOtpSms } = require("../../../utils/smsOtpHelper");
 
 const employeeDeleteAccountOtpStore = new Map();
 const OTP_EXPIRY_TIME = 5 * 60 * 1000;
@@ -80,28 +70,20 @@ const sendDeleteAccountOtp = async (req, res) => {
         });
 
         const message = "ArboDine: " + otp + " is your verification code to delete your employee account. Valid for 5 minutes. Do not share this OTP with anyone.";
-        const params = {
-            PhoneNumber: formattedPhone,
-            Message: message,
-            MessageAttributes: {
-                "AWS.SNS.SMS.SMSType": {
-                    DataType: "String",
-                    StringValue: "Transactional"
-                }
-            }
-        };
-
-        try {
-            const command = new PublishCommand(params);
-            await snsClient.send(command);
-        } catch (snsError) {
-            console.error("AWS SNS SMS dispatch error (OTP still valid):", snsError.message);
+        const smsResult = await sendOtpSms({
+            phoneNumber: formattedPhone,
+            message,
+            otpStore: employeeDeleteAccountOtpStore,
+            otpKey: normalizedKey,
+            logContext: "employee delete-account OTP",
+        });
+        if (!smsResult.ok) {
+            return res.status(smsResult.status).json(smsResult.body);
         }
 
         return res.status(200).json({
             message: "Verification code sent to your registered phone number.",
             maskedPhone: maskPhoneNumber(phone),
-            otp,
             expiresIn: "5 minutes"
         });
     } catch (error) {

@@ -1,19 +1,9 @@
 const Customer = require("../../../models/UserType/customer-model");
 const jwt = require("jsonwebtoken");
 const DateTime = require("../../../models/Customer/Setting/datetime-model");
-const { SNSClient, PublishCommand } = require("@aws-sdk/client-sns");
 const { CUSTOMER_COOKIE_NAME, getAuthCookieOptions } = require("../../../utils/cookieConfig");
 const { resolveCustomerConnection } = require("../../../utils/dbConnectionResolvers");
-
-const AWS_REGION = process.env.AWS_REGION;
-
-const snsClient = new SNSClient({
-    region: AWS_REGION,
-    credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-    }
-});
+const { sendOtpSms } = require("../../../utils/smsOtpHelper");
 
 const websitePhoneSigninOtpStore = new Map();
 const OTP_EXPIRY_TIME = 5 * 60 * 1000;
@@ -140,28 +130,20 @@ const websiteSigninWithPhoneSendOtp = async (req, res) => {
 
         const message = `ArboDine Website: ${otp} is your verification code to sign in. Valid for 5 minutes. Do not share this OTP with anyone.`;
 
-        const params = {
-            PhoneNumber: formattedPhone,
-            Message: message,
-            MessageAttributes: {
-                "AWS.SNS.SMS.SMSType": {
-                    DataType: "String",
-                    StringValue: "Transactional"
-                }
-            }
-        };
-
-        try {
-            const command = new PublishCommand(params);
-            await snsClient.send(command);
-        } catch (snsError) {
-            console.error("⚠️ AWS SNS SMS dispatch error for website (OTP is still valid):", snsError.message);
+        const smsResult = await sendOtpSms({
+            phoneNumber: formattedPhone,
+            message,
+            otpStore: websitePhoneSigninOtpStore,
+            otpKey: normalizedPhone,
+            logContext: "website signin OTP",
+        });
+        if (!smsResult.ok) {
+            return res.status(smsResult.status).json(smsResult.body);
         }
 
         return res.status(200).json({
             message: "An OTP has been sent to your phone to sign in to ArboDine Website.",
             phone,
-            otp,
             expiresIn: "5 minutes"
         });
     } catch (error) {
