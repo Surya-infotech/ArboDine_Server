@@ -1,9 +1,50 @@
 "use strict";
 
+const crypto = require("crypto");
 const { SNSClient, PublishCommand } = require("@aws-sdk/client-sns");
 
 let cachedSnsClient = null;
 let cachedClientSignature = "";
+
+/**
+ * Generate a cryptographically random 6-digit OTP string.
+ */
+const generateSecureOtp = () => {
+    return crypto.randomInt(100000, 1000000).toString();
+};
+
+/**
+ * Enforce resend cooldown and max send cap on an active OTP store entry.
+ * Returns null if sending is allowed, or `{ status, retryAfterSeconds, message }` if throttled.
+ */
+const checkOtpSendCooldown = (existingEntry, { cooldownMs = 30000, maxResend = 5 } = {}) => {
+    if (!existingEntry) return null;
+
+    const now = Date.now();
+    if (existingEntry.expiresAt && now > existingEntry.expiresAt) {
+        return null;
+    }
+
+    const elapsed = now - (existingEntry.lastSentAt || 0);
+    if (elapsed < cooldownMs) {
+        const waitSeconds = Math.max(1, Math.ceil((cooldownMs - elapsed) / 1000));
+        return {
+            status: 429,
+            retryAfterSeconds: waitSeconds,
+            message: `Please wait ${waitSeconds} second(s) before requesting another OTP.`,
+        };
+    }
+
+    if ((existingEntry.sendCount || 0) >= maxResend) {
+        return {
+            status: 429,
+            retryAfterSeconds: Math.max(1, Math.ceil((existingEntry.expiresAt - now) / 1000)),
+            message: "SMS sending rate limit exceeded. Please try again later.",
+        };
+    }
+
+    return null;
+};
 
 /**
  * Return a shared AWS SNS client configured from environment variables.
@@ -73,9 +114,10 @@ const buildOtpSmsParams = ({ phoneNumber, message, env = process.env }) => {
  * Map AWS SNS exceptions to safe public HTTP responses without leaking OTPs.
  */
 const mapSnsErrorResponse = (snsError = {}) => {
-    const code = snsError.name || snsError.code || snsError.Error?.Code;
+    const code = snsError.name || snsError.code || snsError.Error?.Code || "";
+    const errMsg = String(snsError.Error?.Message || snsError.message || "");
 
-    if (code === "AuthorizationError") {
+    if (code === "AuthorizationError" || code === "AccessDeniedException") {
         return {
             status: 500,
             body: {
@@ -83,7 +125,7 @@ const mapSnsErrorResponse = (snsError = {}) => {
             },
         };
     }
-    if (code === "InvalidParameter") {
+    if (code === "InvalidParameter" || code === "InvalidParameterException") {
         return {
             status: 400,
             body: {
@@ -99,11 +141,19 @@ const mapSnsErrorResponse = (snsError = {}) => {
             },
         };
     }
-    if (code === "Throttling") {
+    if (code === "Throttling" || code === "ThrottlingException") {
         return {
             status: 429,
             body: {
                 message: "SMS sending rate limit exceeded. Please try again later.",
+            },
+        };
+    }
+    if (/sandbox|verified destination/i.test(errMsg)) {
+        return {
+            status: 503,
+            body: {
+                message: "SMS service is currently in sandbox mode for this phone number. Please verify the number or try again later.",
             },
         };
     }
@@ -145,6 +195,8 @@ const sendOtpSms = async ({
 };
 
 module.exports = {
+    generateSecureOtp,
+    checkOtpSendCooldown,
     buildOtpSmsParams,
     mapSnsErrorResponse,
     sendOtpSms,

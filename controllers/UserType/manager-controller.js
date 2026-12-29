@@ -16,6 +16,7 @@ const { SNSClient, PublishCommand } = require("@aws-sdk/client-sns");
 const { OWNER_COOKIE_NAME, getAuthCookieOptions, getAuthClearCookieOptions } = require("../../utils/cookieConfig");
 const { issueOneTimeAuthCode } = require("../../utils/authHandoffHelper");
 const { getPublicErrorPayload } = require("../../middlewares/securityMiddleware");
+const { generateSecureOtp } = require("../../utils/smsOtpHelper");
 
 const AWS_REGION = process.env.AWS_REGION;
 
@@ -49,7 +50,7 @@ setInterval(() => {
 }, 60000);
 
 const generateOTP = () => {
-    return Math.floor(100000 + Math.random() * 900000).toString();
+    return generateSecureOtp();
 };
 
 const formatPhoneNumber = (phone) => {

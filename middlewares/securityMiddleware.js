@@ -90,7 +90,7 @@ const mongoSanitizeMiddleware = (req, res, next) => {
 const STRICT_AUTH_PATTERNS = [
     /^\/General\/[^/]+\/(?:Signin|Signup|ForgotPassword)/i,
     /^\/Employee\/Attendance\/PinLookup/i,
-    /^\/(?:Customer|Website|Employee)\/General\/(?:Signin|VerifySignInPhoneOtp)/i,
+    /^\/(?:Customer|Website|Employee)\/(?:General|Setting)\/(?:Signin|VerifySignInPhoneOtp|DeleteAccountSendOtp|DeleteAccountVerifyAndDelete)/i,
     /^\/(?:Owner|Employee)\/Home\/(?:PublicPos)?CheckGiftCardBalance/i,
     /^\/(?:Customer|Website)\/GiftCards\/CheckGiftCardBalance/i,
 ];
@@ -129,7 +129,7 @@ const strictAuthLimiter = (req, res, next) => {
 
 const globalApiLimiter = rateLimit({
     windowMs: 60 * 1000,
-    max: 300,
+    max: Math.max(300, Number(process.env.GLOBAL_RATE_LIMIT_MAX) || 1500),
     standardHeaders: true,
     legacyHeaders: false,
     skip: (req) => req.path === "/Status" || req.path.startsWith("/Webhook"),

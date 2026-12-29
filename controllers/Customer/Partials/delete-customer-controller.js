@@ -4,7 +4,7 @@ const ReviewSchema = require("../../../models/Customer/Order/review-model");
 const DateTime = require("../../../models/Customer/Setting/datetime-model");
 const { deleteImageFromS3 } = require("../../../utils/s3Config-admin");
 const { resolveCustomerConnection } = require("../../../utils/dbConnectionResolvers");
-const { sendOtpSms } = require("../../../utils/smsOtpHelper");
+const { generateSecureOtp, checkOtpSendCooldown, sendOtpSms } = require("../../../utils/smsOtpHelper");
 
 const customerDeleteAccountOtpStore = new Map();
 const OTP_EXPIRY_TIME = 5 * 60 * 1000;
@@ -17,10 +17,6 @@ setInterval(() => {
         }
     }
 }, 60000);
-
-const generateOTP = () => {
-    return Math.floor(100000 + Math.random() * 900000).toString();
-};
 
 const formatPhoneNumber = (phone) => {
     if (phone.startsWith("+")) {
@@ -57,13 +53,22 @@ const sendDeleteAccountOtp = async (req, res) => {
             return res.status(400).json({ message: "No registered phone number found for this account." });
         }
 
-        const otp = generateOTP();
         const formattedPhone = formatPhoneNumber(phone);
         const normalizedKey = String(customerId);
+        const existingOtp = customerDeleteAccountOtpStore.get(normalizedKey);
+        const cooldown = checkOtpSendCooldown(existingOtp);
+        if (cooldown) {
+            return res.status(cooldown.status).json({ message: cooldown.message });
+        }
 
+        const otp = generateSecureOtp();
+        const now = Date.now();
+        const sendCount = existingOtp && existingOtp.expiresAt > now ? (existingOtp.sendCount || 1) + 1 : 1;
         customerDeleteAccountOtpStore.set(normalizedKey, {
             otp,
-            expiresAt: Date.now() + OTP_EXPIRY_TIME,
+            expiresAt: now + OTP_EXPIRY_TIME,
+            lastSentAt: now,
+            sendCount,
             attempts: 0,
             maxAttempts: 5,
             phone

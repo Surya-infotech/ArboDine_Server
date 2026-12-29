@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const jwt = require("jsonwebtoken");
 const DateTime = require("../../../models/Customer/Setting/datetime-model");
 const { connectCustomerDB, getCustomerDBConnection } = require("../../../src/customerDB");
-const { sendOtpSms } = require("../../../utils/smsOtpHelper");
+const { generateSecureOtp, checkOtpSendCooldown, sendOtpSms } = require("../../../utils/smsOtpHelper");
 const { CUSTOMER_COOKIE_NAME, getAuthCookieOptions, getAuthClearCookieOptions } = require("../../../utils/cookieConfig");
 
 const customerPhoneSigninOtpStore = new Map();
@@ -17,10 +17,6 @@ setInterval(() => {
         }
     }
 }, 60000);
-
-const generateOTP = () => {
-    return Math.floor(100000 + Math.random() * 900000).toString();
-};
 
 const formatPhoneNumber = (phone) => {
     if (phone.startsWith("+")) {
@@ -116,15 +112,23 @@ const signinWithPhoneSendOtp = async (req, res) => {
         const phoneRegex = /^[\d\s\-+()]+$/;
         if (!phoneRegex.test(phone)) return res.status(400).json({ message: "Invalid phone number format" });
 
-        const otp = generateOTP();
         const formattedPhone = formatPhoneNumber(phone);
         const normalizedPhone = normalizePhoneForStorage(phone);
+        const existingOtp = customerPhoneSigninOtpStore.get(normalizedPhone);
+        const cooldown = checkOtpSendCooldown(existingOtp);
+        if (cooldown) {
+            return res.status(cooldown.status).json({ message: cooldown.message });
+        }
 
+        const otp = generateSecureOtp();
         const now = Date.now();
         const expiresAt = now + OTP_EXPIRY_TIME;
+        const sendCount = existingOtp && existingOtp.expiresAt > now ? (existingOtp.sendCount || 1) + 1 : 1;
         customerPhoneSigninOtpStore.set(normalizedPhone, {
             otp,
             expiresAt,
+            lastSentAt: now,
+            sendCount,
             attempts: 0,
             maxAttempts: 5,
             originalPhone: phone

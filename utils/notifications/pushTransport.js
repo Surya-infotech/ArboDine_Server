@@ -304,7 +304,7 @@ const DEFAULT_NOTIFICATION_ICON = process.env.NOTIFICATION_ICON_URL || (envWebsi
 
 function buildAdminPanelUrl(relativePath = "") {
     const cleanRel = String(relativePath || "").startsWith("/") ? String(relativePath || "") : `/${relativePath}`;
-    const base = (process.env.ADMIN_PANEL_URL || (process.env.WEBSITE_DOMAIN_NAME ? `https://adminpanel.${process.env.WEBSITE_DOMAIN_NAME.replace(/\.$/, "")}` : "")).replace(/\/$/, "");
+    const base = (process.env.ADMIN_PANEL_URL || (process.env.WEBSITE_DOMAIN_NAME ? `https://arbo-9f4k2x.${process.env.WEBSITE_DOMAIN_NAME.replace(/\.$/, "")}` : "")).replace(/\/$/, "");
     return base ? `${base}${cleanRel}` : cleanRel;
 }
 
