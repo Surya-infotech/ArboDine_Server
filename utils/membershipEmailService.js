@@ -3,21 +3,21 @@
 const EVENT_COPY = {
     activated: {
         badge: "Membership Active",
-        accent: "#102A43",
+        accent: "#9B4948",
         heading: "Your Membership Pass is Ready!",
         intro: (planName, bizName) =>
             `Welcome to ${planName} at ${bizName}! Your digital pass is now active and your perks are ready to use.`,
     },
     scheduled: {
         badge: "Membership Scheduled",
-        accent: "#102A43",
+        accent: "#9B4948",
         heading: "Your Next Membership Pass is Scheduled",
         intro: (planName, bizName) =>
             `Your ${planName} pass at ${bizName} is confirmed and will activate automatically when your current pass ends.`,
     },
     renewed: {
         badge: "Membership Renewed",
-        accent: "#1D4268",
+        accent: "#B55F5E",
         heading: "Membership Renewal Confirmed",
         intro: (planName, bizName) =>
             `Thank you for renewing ${planName} at ${bizName}. Your membership validity has been extended.`,

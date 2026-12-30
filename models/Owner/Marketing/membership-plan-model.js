@@ -89,7 +89,7 @@ const membershipPlanSchema = new mongoose.Schema({
     },
     badgeColor: {
         type: String,
-        default: "#102A43",
+        default: "#9B4948",
         trim: true,
     },
     icon: {
